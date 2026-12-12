@@ -1,0 +1,233 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zach Hojeibane — Portfolio</title>
+  <link rel="stylesheet" href="styles.css">
+
+  <script>
+    // Remember the visitor's selected theme.
+    try {
+      const savedTheme = localStorage.getItem("portfolio-theme");
+      if (savedTheme === "mono") {
+        document.documentElement.setAttribute("data-theme", "mono");
+      }
+    } catch (error) {}
+  </script>
+
+  <style>
+    :root {
+      --bg: #080B08;
+      --green: #39FF14;
+      --muted: #A1D995;
+      --hover: #B6FF9B;
+      --panel: #101710;
+      --border: #234323;
+      --accent: #39FF14;
+      --accent-secondary: #39FF14;
+    }
+
+    [data-theme="mono"] {
+      --bg: #FFFFFF;
+      --green: #111111;
+      --muted: #444444;
+      --hover: #D62828;
+      --panel: #F2F2F2;
+      --border: #CCCCCC;
+      --accent: #2457C5;
+      --accent-secondary: #D62828;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--bg) !important;
+      color: var(--green) !important;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    header, footer {
+      background: var(--bg) !important;
+      border-color: var(--border) !important;
+    }
+
+    h1, h2, h3, p, .eyebrow, .brand {
+      color: var(--green);
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--hover);
+    }
+
+    .hero-title {
+      font-size: clamp(65px, 11vw, 150px);
+      font-weight: 900;
+      line-height: 0.95;
+      letter-spacing: -5px;
+      color: transparent !important;
+      -webkit-text-stroke: 2px var(--green);
+      margin: 40px 0;
+    }
+
+    [data-theme="mono"] .hero-title {
+      -webkit-text-stroke: 2px #111111;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .hero {
+      border-color: var(--border);
+    }
+
+    .placeholder {
+      border: 1px solid var(--border);
+      color: var(--green);
+      background-color: var(--panel);
+      padding: 40px;
+      text-align: center;
+    }
+
+    .nav-links a {
+      color: var(--accent);
+    }
+
+    .nav-links a:hover {
+      color: var(--hover);
+    }
+
+    .theme-area {
+      text-align: center;
+      padding: 35px 20px 45px;
+      border-top: 1px solid var(--border);
+    }
+
+    .theme-area p {
+      color: var(--muted);
+      margin-bottom: 15px;
+    }
+
+    .theme-toggle {
+      background: var(--panel);
+      color: var(--green);
+      border: 1px solid var(--accent);
+      border-radius: 30px;
+      padding: 13px 25px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent-secondary);
+      color: var(--hover);
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="index.html">The Hojeibane way.</a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="connect.html">Connect</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="hero" id="home" style="border-top:0">
+
+    <div class="eyebrow">Portfolio</div>
+
+    <h1 class="hero-title">The Hojeibane way.</h1>
+
+    <p class="lead">
+      (Pronounced Hoja-Bane). I am a freelance UX and digital product designer. Thanks for checking out my work!
+    </p>
+
+    <p>
+      <a href="projects.html">My skillset includes:</a>
+    </p>
+
+    <div class="placeholder">
+      UX research, UX Writing, Wireframing, AI Expert (chatGPT, claude). 
+      
+      
+    </div>
+
+    <h3>Currently</h3>
+
+    <p class="muted">
+      In addition to my exciting projects, I am currently completing a graduate degree in information experience design at Pratt Institute in NYC. Please connect with me!
+    </p>
+
+  </section>
+
+</main>
+
+<!-- Theme switch -->
+<div class="theme-area">
+  <p>Choose your visual theme</p>
+  <button class="theme-toggle" id="themeToggle" type="button">
+    Switch to monochrome
+  </button>
+</div>
+
+<footer>
+  <div class="container">© Zach Hojeibane</div>
+</footer>
+
+<script>
+  const themeToggle = document.getElementById("themeToggle");
+
+  function updateThemeButton() {
+    const isMono =
+      document.documentElement.getAttribute("data-theme") === "mono";
+
+    themeToggle.textContent = isMono
+      ? "Switch to Matrix"
+      : "Switch to monochrome";
+  }
+
+  themeToggle.addEventListener("click", function () {
+    const isMono =
+      document.documentElement.getAttribute("data-theme") === "mono";
+
+    const newTheme = isMono ? "green" : "mono";
+
+    if (newTheme === "mono") {
+      document.documentElement.setAttribute("data-theme", "mono");
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+    }
+
+    try {
+      localStorage.setItem("portfolio-theme", newTheme);
+    } catch (error) {}
+
+    updateThemeButton();
+  });
+
+  updateThemeButton();
+</script>
+
+</body>
+</html>

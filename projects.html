@@ -1,0 +1,497 @@
+```html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects — Zach Hojeibane</title>
+
+  <style>
+    :root {
+      --bg: #080B08;
+      --green: #39FF14;
+      --muted: #A1D995;
+      --hover: #B6FF9B;
+      --panel: #101710;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: #FFFFFF;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .container {
+      width: min(1200px, 90%);
+      margin: 0 auto;
+    }
+
+    /* HEADER */
+
+    header {
+      width: 100%;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+      background: rgba(8, 11, 8, 0.95);
+    }
+
+    .nav {
+      min-height: 80px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .brand {
+      color: var(--green);
+      text-decoration: none;
+      font-size: 19px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .nav-links a {
+      color: #A1A1A1;
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a[href="projects.html"] {
+      color: var(--green);
+    }
+
+    /* MAIN CONTENT */
+
+    main {
+      padding: 65px 0 90px;
+    }
+
+    /* HERO IMAGE SECTION */
+
+    .projects-hero {
+      position: relative;
+      width: 100%;
+      min-height: 320px;
+      overflow: hidden;
+      border-radius: 12px;
+      margin-bottom: 45px;
+      background: #080B08;
+      border: 1px solid var(--green);
+      box-shadow: 0 0 12px rgba(57, 255, 20, 0.18);
+      display: flex;
+      align-items: center;
+      padding: 45px;
+      isolation: isolate;
+    }
+
+    .hero-image {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(100%) brightness(0.55);
+      transition:
+        filter 0.45s ease 2s,
+        transform 0.6s ease;
+    }
+
+    .projects-hero::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background: rgba(8, 11, 8, 0.72);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      box-shadow:
+        inset 0 0 25px rgba(255, 255, 255, 0.04),
+        inset 0 1px 1px rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+      transition: opacity 0.45s ease 2s;
+    }
+
+    .projects-hero:hover .hero-image {
+      filter: grayscale(0%) brightness(1);
+      transform: scale(1.02);
+      transition:
+        filter 0.45s ease 0s,
+        transform 0.6s ease;
+    }
+
+    .projects-hero:hover::after {
+      opacity: 0;
+      transition: opacity 0.45s ease 0s;
+    }
+
+    /* GLASSMORPHIC TEXT PANEL */
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      isolation: isolate;
+      max-width: 650px;
+      padding: 30px 40px;
+      background: transparent;
+      border: 0;
+      border-radius: 12px;
+    }
+
+    .hero-content::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: -17px;
+      border-radius: 24px;
+
+      background: radial-gradient(
+        ellipse at center,
+        rgba(0, 0, 0, 0.96) 35%,
+        rgba(0, 0, 0, 0.86) 62%,
+        rgba(0, 0, 0, 0.50) 82%,
+        transparent 100%
+      );
+
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+
+      border: 1px solid rgba(57, 255, 20, 0.45);
+      box-shadow: 0 0 8px rgba(57, 255, 20, 0.10);
+
+      pointer-events: none;
+    }
+
+    .hero-content h1 {
+      color: var(--green);
+      font-size: clamp(45px, 7vw, 75px);
+      line-height: 1;
+      margin: 0 0 18px;
+      font-weight: 800;
+      text-shadow: none;
+    }
+
+    .hero-content p {
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.6;
+      margin: 0;
+      text-shadow: none;
+    }
+
+    /* PROJECT GRID */
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 35px;
+    }
+
+    /* COMPLETE PROJECT CARDS */
+
+    .project-card {
+      display: block;
+      min-width: 0;
+      padding: 12px;
+      color: #FFFFFF;
+      text-decoration: none;
+      background: rgba(8, 11, 8, 0.75);
+
+      border: 1px solid rgba(57, 255, 20, 0.35);
+      border-radius: 10px;
+
+      box-shadow: 0 0 8px rgba(57, 255, 20, 0.06);
+
+      transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.3s ease;
+    }
+
+    .project-card:hover {
+      border-color: rgba(57, 255, 20, 0.9);
+      box-shadow: 0 0 13px rgba(57, 255, 20, 0.16);
+      transform: translateY(-3px);
+    }
+
+    /* PROJECT IMAGE CONTAINERS */
+
+    .thumbnail-container {
+  position: relative;
+  width: 100%;
+  height: 240px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #080B08;
+  border: none;
+}
+
+    .project-thumbnail {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      filter: grayscale(100%) brightness(0.55);
+      transition:
+        filter 0.45s ease 2s,
+        transform 0.6s ease;
+    }
+
+    .thumbnail-container::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(8, 11, 8, 0.72);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      box-shadow:
+        inset 0 0 25px rgba(255, 255, 255, 0.04),
+        inset 0 1px 1px rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+      transition: opacity 0.45s ease 2s;
+    }
+
+    /* PROJECT IMAGE HOVER */
+
+    .project-card:hover .project-thumbnail {
+      filter: grayscale(0%) brightness(1);
+      transform: scale(1.02);
+      transition:
+        filter 0.45s ease 0s,
+        transform 0.6s ease;
+    }
+
+    .project-card:hover .thumbnail-container::after {
+      opacity: 0;
+      transition: opacity 0.45s ease 0s;
+    }
+
+    /* PROJECT TEXT */
+
+    .project-card h3 {
+      color: #FFFFFF;
+      font-size: 21px;
+      line-height: 1.35;
+      margin: 20px 0 10px;
+      transition: color 0.25s ease;
+    }
+
+    .project-card p {
+      color: #A1A1A1;
+      font-size: 15px;
+      line-height: 1.6;
+      margin: 0 0 8px;
+    }
+
+    .project-card:hover h3 {
+      color: var(--green);
+    }
+
+    /* FOOTER */
+
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.10);
+      padding: 30px 0;
+      color: #777777;
+      font-size: 13px;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 700px) {
+      .nav {
+        flex-direction: column;
+        justify-content: center;
+        padding: 22px 0;
+        gap: 18px;
+      }
+
+      .nav-links {
+        gap: 18px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      main {
+        padding: 35px 0 60px;
+      }
+
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .projects-hero {
+        min-height: 260px;
+        padding: 25px;
+      }
+
+      .hero-content {
+        padding: 20px;
+      }
+
+      .hero-content h1 {
+        font-size: 48px;
+      }
+
+      .thumbnail-container {
+        height: 210px;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .nav-links {
+        gap: 13px;
+      }
+
+      .nav-links a {
+        font-size: 13px;
+      }
+
+      .hero-content h1 {
+        font-size: 40px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="index.html">The Hojeibane way.</a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="connect.html">Connect</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+
+  <main class="container">
+
+    <!-- HERO -->
+
+    <section class="projects-hero">
+
+      <img
+        class="hero-image"
+        src="images/Deaf.png"
+        alt="Projects hero image"
+      >
+
+      <div class="hero-content">
+        <h1>Projects</h1>
+        <p>Select a project below to open its own page.</p>
+      </div>
+
+    </section>
+
+    <!-- PROJECTS -->
+
+    <div class="project-grid">
+
+      <!-- PROJECT 1 -->
+
+      <a class="project-card" href="project-one.html">
+
+        <div class="thumbnail-container">
+          <img
+            class="project-thumbnail"
+            src="images/ARLIS%20-%20Main%20logo.png"
+            alt="ARLIS main logo"
+          >
+        </div>
+
+        <h3>ARLIS Website - Design iterations and Useability Improvement</h3>
+        <p>A full site review and redesign</p>
+
+      </a>
+
+      <!-- PROJECT 2 -->
+
+      <a class="project-card" href="project-two.html">
+
+        <div class="thumbnail-container">
+          <img
+            class="project-thumbnail"
+            src="images/CUNARD.png"
+            alt="Cunard Design System project"
+          >
+        </div>
+
+        <h3>Cunard Design System</h3>
+        <p>A full design system custom build for the Cunard Cruise lines company</p>
+
+      </a>
+
+      <!-- PROJECT 3 -->
+
+      <a class="project-card" href="project-three.html">
+
+        <div class="thumbnail-container">
+          <img
+            class="project-thumbnail"
+            src="images/Unity.png"
+            alt="Unity VR Treadmill project"
+          >
+        </div>
+
+        <h3>VR Treadmill</h3>
+        <p>End to end creation of a plug in VR experiene for treadmill and spin bike.</p>
+
+      </a>
+
+      <!-- PROJECT 4 -->
+
+      <a class="project-card" href="project-four.html">
+
+        <div class="thumbnail-container">
+          <img
+            class="project-thumbnail"
+            src="images/NYCT.png"
+            alt="NYC Tourism project"
+          >
+        </div>
+
+        <h3>NYC Tourism - New feature build out and user testing</h3>
+        <p>Tasked with creating a new trip building feature.</p>
+
+      </a>
+
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer>
+    <div class="container">© Zach Hojeibane</div>
+  </footer>
+
+</body>
+</html>
+```

@@ -1,0 +1,1270 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cunard Aquitania — Zach Hojeibane</title>
+
+  <style>
+    :root {
+      --bg: #FCFBFA;
+      --white: #FFFFFF;
+      --red: #DA291C;
+      --gold: #A3945B;
+      --dark: #242424;
+      --grey: #777777;
+      --light: #F2EFE7;
+      --line: #E0DED9;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--dark);
+      font-family: Arial, sans-serif;
+      line-height: 1.7;
+    }
+
+    .container {
+      width: min(1150px, 90%);
+      margin: auto;
+    }
+
+    header {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    a {
+      color: var(--red);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--gold);
+    }
+
+    .brand {
+      font-size: 20px;
+      font-weight: bold;
+      color: var(--dark);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    main {
+      padding: 45px 0 70px;
+    }
+
+    h1, h2, h3 {
+      font-family: Georgia, serif;
+      font-weight: normal;
+      line-height: 1.2;
+    }
+
+    h1 {
+      font-size: clamp(42px, 7vw, 76px);
+      margin: 15px 0;
+    }
+
+    h2 {
+      font-size: clamp(30px, 4vw, 42px);
+      margin-top: 0;
+    }
+
+    h3 {
+      font-size: 23px;
+    }
+
+    p {
+      color: var(--grey);
+      max-width: 800px;
+    }
+
+    .eyebrow {
+      color: var(--red);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 12px;
+    }
+
+    .lead {
+      font-size: 19px;
+      max-width: 700px;
+    }
+
+    .back {
+      display: inline-block;
+      margin-bottom: 30px;
+    }
+
+    /* PAGE LAYOUT */
+
+    .project-layout {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr);
+      gap: 30px;
+      align-items: start;
+    }
+
+    /* OVERVIEW MENU */
+
+    .section-menu {
+      grid-column: 1;
+      grid-row: 1;
+      position: sticky;
+      top: 50px;
+      align-self: start;
+      margin-top: 150px;
+      background: transparent;
+      border: none;
+      padding: 0;
+      width: 100%;
+      z-index: 10;
+    }
+
+    .section-menu-title {
+      color: var(--red);
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin: 0 0 12px;
+    }
+
+    .section-menu a {
+      display: block;
+      color: #999999;
+      font-size: 12px;
+      line-height: 1.4;
+      padding: 7px 0 7px 9px;
+      border-left: 2px solid transparent;
+      margin: 3px 0;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .section-menu a:hover {
+      color: var(--gold);
+    }
+
+    .section-menu a.active {
+      color: var(--red);
+      border-left-color: var(--red);
+      font-weight: bold;
+    }
+
+    /* RIGHT-HAND CONTENT */
+
+    .project-content {
+      grid-column: 2;
+      grid-row: 1;
+      min-width: 0;
+    }
+
+    /* HERO */
+
+    .hero {
+      background: #252B30;
+      color: white;
+      padding: 65px 45px;
+      margin-bottom: 65px;
+      scroll-margin-top: 30px;
+    }
+
+    .hero h1 {
+      color: white;
+    }
+
+    .hero p {
+      color: #E0E0E0;
+    }
+
+    .hero .eyebrow {
+      color: #E5C987;
+    }
+
+    /* SECTIONS */
+
+    .project-content section {
+      padding: 55px 0;
+      border-top: 1px solid var(--line);
+      scroll-margin-top: 30px;
+    }
+
+    /* IMAGE PLACEHOLDERS */
+
+    .placeholder {
+      background: #EAE8E3;
+      border: 1px solid #D6D3CC;
+      min-height: 240px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 25px;
+      color: #777;
+      font-size: 14px;
+    }
+
+    .placeholder small {
+      display: block;
+      color: #999;
+      margin-top: 8px;
+    }
+
+    .wide .placeholder {
+      min-height: 360px;
+    }
+
+    .caption {
+      font-size: 13px;
+      margin-top: 10px;
+    }
+
+    /* IMAGE AND TEXT */
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+      margin: 30px 0;
+    }
+
+    .split.reverse .visual {
+      order: 2;
+    }
+
+    /* IMAGE GALLERY */
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+      margin: 30px 0;
+    }
+
+    /* TEXT PANELS */
+
+    .panels {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+      margin: 30px 0;
+    }
+
+    .panel {
+      background: var(--light);
+      padding: 25px;
+      border-top: 3px solid var(--red);
+    }
+
+    .panel h3 {
+      margin-top: 0;
+    }
+
+    .panel p {
+      margin-bottom: 0;
+    }
+
+    /* QUOTE */
+
+    .quote {
+      background: var(--light);
+      padding: 45px;
+      margin: 35px 0;
+      text-align: center;
+      font-family: Georgia, serif;
+      font-size: 27px;
+      color: var(--dark);
+    }
+
+    /* COLOR SWATCHES */
+
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      margin: 25px 0;
+    }
+
+    .swatch {
+      height: 90px;
+      border: 1px solid var(--line);
+    }
+
+    .swatch-label {
+      font-size: 12px;
+      color: var(--grey);
+      margin-top: 6px;
+    }
+
+    /* TYPOGRAPHY */
+
+    .type-samples {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+      margin: 30px 0;
+    }
+
+    .type-box {
+      padding: 30px;
+      background: var(--light);
+    }
+
+    .serif-sample {
+      font-family: Georgia, serif;
+      font-size: 38px;
+    }
+
+    .sans-sample {
+      font-family: Arial, sans-serif;
+      font-size: 30px;
+    }
+
+    /* BUTTON EXAMPLES */
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin: 25px 0;
+    }
+
+    .sample-button {
+      padding: 12px 25px;
+      border: 1px solid var(--red);
+      color: var(--red);
+      font-size: 14px;
+      display: inline-block;
+    }
+
+    .sample-button.primary {
+      background: var(--red);
+      color: white;
+    }
+
+    .sample-button.gold {
+      background: var(--gold);
+      color: white;
+      border-color: var(--gold);
+    }
+
+    /* BEFORE AND AFTER */
+
+    .comparison {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+      margin: 30px 0;
+    }
+
+    .comparison h3 {
+      text-align: center;
+    }
+
+    /* NUMBERED STEPS */
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+      margin: 30px 0;
+    }
+
+    .step {
+      padding: 25px;
+      border-top: 2px solid var(--red);
+      background: var(--light);
+    }
+
+    .step strong {
+      font-size: 35px;
+      color: var(--red);
+      font-family: Georgia, serif;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 25px 0;
+      color: var(--grey);
+    }
+
+    /* TABLET AND MOBILE */
+
+    @media (max-width: 850px) {
+      .project-layout {
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+
+      .section-menu {
+        grid-column: 1;
+        grid-row: 1;
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        margin-top: 0;
+        margin-bottom: 15px;
+        padding: 12px 0;
+        background: var(--bg);
+      }
+
+      .section-menu-title {
+        margin-bottom: 8px;
+      }
+
+      .section-menu-links {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        padding-bottom: 5px;
+      }
+
+      .section-menu a {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        border-left: none;
+        border-bottom: 2px solid transparent;
+        margin: 0;
+        padding: 7px 9px;
+      }
+
+      .section-menu a.active {
+        border-left: none;
+        border-bottom-color: var(--red);
+      }
+
+      .project-content {
+        grid-column: 1;
+        grid-row: 2;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .split,
+      .gallery,
+      .type-samples,
+      .comparison {
+        grid-template-columns: 1fr;
+      }
+
+      .split.reverse .visual {
+        order: 0;
+      }
+
+      .panels {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .swatches {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .hero {
+        padding: 45px 25px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .nav {
+        align-items: flex-start;
+      }
+
+      .nav-links {
+        gap: 15px;
+      }
+
+      main {
+        padding-top: 25px;
+      }
+    }
+
+    @media (max-width: 450px) {
+      .panels {
+        grid-template-columns: 1fr;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="index.html">The Hojeibane way.</a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="connect.html">Connect</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <a class="back" href="projects.html">← Back to Projects</a>
+
+  <div class="project-layout">
+
+    <!-- LEFT-HAND OVERVIEW MENU -->
+
+    <aside class="section-menu" aria-label="Overview">
+
+      <p class="section-menu-title">Overview</p>
+
+      <nav class="section-menu-links">
+        <a href="#product-snapshot" class="active">Product Snapshot</a>
+        <a href="#problem">The Problem</a>
+        <a href="#solution">The Solution</a>
+        <a href="#process">Process</a>
+        <a href="#color">Color</a>
+        <a href="#typography">Typography</a>
+        <a href="#cards">Cards</a>
+        <a href="#buttons">Buttons</a>
+        <a href="#application">Application</a>
+        <a href="#testing">User Testing</a>
+        <a href="#final-result">Final Result</a>
+        <a href="#before-after">Before and After</a>
+        <a href="#adoption">Adoption</a>
+      </nav>
+
+    </aside>
+
+    <!-- RIGHT-HAND PROJECT CONTENT -->
+
+    <div class="project-content">
+
+      <!-- HERO -->
+
+      <div class="hero" id="product-snapshot">
+        <div class="eyebrow">Case Study / Design Systems</div>
+        <h1>Creating a Design System for Cunard: Aquitania</h1>
+        <p class="lead">
+          Developing a cohesive design system to bring consistency,
+          accessibility, and a luxurious digital experience to Cunard.
+        </p>
+        <p>Project: Aquitania</p>
+      </div>
+
+
+      <!-- THE PROBLEM -->
+
+      <section id="problem">
+        <h2>Why Does Cunard Need a Design System?</h2>
+
+        <div class="split">
+          <div>
+            <p>
+              Cunard operated under complex maritime conditions.
+              In order to optimize operational efficiency, consistent
+              design must be adhered to.
+            </p>
+
+            <p>
+              The current Cunard website was littered with inconsistencies
+              which detracted from the luxury experience that the company
+              is known for, as well as creating a cluttered aesthetic.
+            </p>
+
+            <p>
+              The review conducted in this case study also uncovered
+              several accessibility issues, which is an unacceptable pitfall.
+            </p>
+          </div>
+
+          <div class="visual placeholder">
+            Existing Cunard Website<br>
+            <small>images/cunard-original-website.jpg</small>
+          </div>
+        </div>
+
+        <div class="gallery">
+          <div>
+            <div class="placeholder">
+              Original Selection Menu 1<br>
+              <small>images/cunard-menu-1.jpg</small>
+            </div>
+            <p class="caption">
+              Two selection menus that perform the same function
+              but use completely different designs.
+            </p>
+          </div>
+
+          <div>
+            <div class="placeholder">
+              Original Selection Menu 2<br>
+              <small>images/cunard-menu-2.jpg</small>
+            </div>
+            <p class="caption">
+              Inconsistencies across existing interface elements.
+            </p>
+          </div>
+        </div>
+
+        <div class="split reverse">
+          <div class="visual placeholder">
+            Accessibility Examples<br>
+            <small>images/cunard-accessibility.jpg</small>
+          </div>
+
+          <div>
+            <h3>Accessibility Issues</h3>
+            <p>
+              Low-contrast buttons were a major theme among
+              the accessibility issues discovered.
+            </p>
+
+            <h3>Inconsistent Cards</h3>
+            <p>
+              Similar "See Voyage" cards were also found to have
+              notably different layouts and visual treatments.
+            </p>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- THE SOLUTION -->
+
+      <section id="solution">
+        <h2>What Did We Do?</h2>
+
+        <p>
+          The Aquitania design system follows four main principles.
+        </p>
+
+        <div class="panels">
+          <div class="panel">
+            <h3>Accessible</h3>
+            <p>Making the experience easier to use.</p>
+          </div>
+
+          <div class="panel">
+            <h3>Consistent</h3>
+            <p>Establishing common design conventions.</p>
+          </div>
+
+          <div class="panel">
+            <h3>Luxurious</h3>
+            <p>Reflecting the Cunard brand experience.</p>
+          </div>
+
+          <div class="panel">
+            <h3>Discoverable</h3>
+            <p>Improving the visibility of information.</p>
+          </div>
+        </div>
+
+        <div class="quote">
+          "Design systems are culture change disguised as a UI kit."
+        </div>
+
+        <div class="split">
+          <div>
+            <h3>Designed for an Entire Ecosystem</h3>
+
+            <p>
+              The Aquitania design system was created with the goal
+              of facilitating the jobs of:
+            </p>
+
+            <ul>
+              <li>Developers</li>
+              <li>Designers</li>
+              <li>Project Managers</li>
+              <li>The users!</li>
+            </ul>
+
+            <p>
+              This system has been made robust by designing with
+              this wide ecosystem of stakeholders in mind.
+            </p>
+          </div>
+
+          <div class="visual placeholder">
+            Aquitania Design System Overview<br>
+            <small>images/aquitania-overview.jpg</small>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- PROCESS -->
+
+      <section id="process">
+        <h2>How We Did It</h2>
+
+        <p>
+          We dissected every page of the Cunard experience,
+          recording all unique instances of each page element.
+        </p>
+
+        <div class="wide">
+          <div class="placeholder">
+            Website Audit / Page Breakdown<br>
+            <small>images/cunard-audit.jpg</small>
+          </div>
+        </div>
+
+        <div class="split">
+          <div>
+            <h3>Identifying Repetition</h3>
+            <p>
+              From there, we were able to identify all repeats
+              and major issues.
+            </p>
+
+            <h3>Establishing Scope</h3>
+            <p>
+              Once we cut down all repeats and felt comfortable
+              with our scope, we could finally begin designing
+              the system.
+            </p>
+          </div>
+
+          <div class="visual placeholder">
+            Audit and Synthesis Process<br>
+            <small>images/aquitania-synthesis.jpg</small>
+          </div>
+        </div>
+
+        <h3>Early Creative Exploration</h3>
+
+        <div class="gallery">
+          <div class="placeholder">
+            Early Design Exploration 1<br>
+            <small>images/aquitania-exploration-1.jpg</small>
+          </div>
+
+          <div class="placeholder">
+            Early Design Exploration 2<br>
+            <small>images/aquitania-exploration-2.jpg</small>
+          </div>
+        </div>
+
+        <p>
+          Here are some photos of the start of our creative process
+          and how we wanted to build out the parts of the system.
+        </p>
+      </section>
+
+
+      <!-- COLOR -->
+
+      <section id="color">
+        <h2>Color</h2>
+
+        <div class="split">
+          <div>
+            <p>
+              A set of brand colors was selected, as well as a set
+              of neutrals, with the goal of helping create luxurious
+              feeling tones for the site.
+            </p>
+
+            <p>
+              Art Deco was prioritized throughout as a theme.
+            </p>
+          </div>
+
+          <div class="visual placeholder">
+            Complete Color Palette<br>
+            <small>images/aquitania-color-palette.jpg</small>
+          </div>
+        </div>
+
+        <h3>Brand Colors</h3>
+
+        <div class="swatches">
+          <div>
+            <div class="swatch" style="background:#FDECEC"></div>
+            <div class="swatch-label">Red 50</div>
+          </div>
+
+          <div>
+            <div class="swatch" style="background:#F4A5A0"></div>
+            <div class="swatch-label">Red 200</div>
+          </div>
+
+          <div>
+            <div class="swatch" style="background:#DA291C"></div>
+            <div class="swatch-label">Red 500</div>
+          </div>
+
+          <div>
+            <div class="swatch" style="background:#A3945B"></div>
+            <div class="swatch-label">Gold 500</div>
+          </div>
+
+          <div>
+            <div class="swatch" style="background:#74633D"></div>
+            <div class="swatch-label">Gold 700</div>
+          </div>
+
+          <div>
+            <div class="swatch" style="background:#2B2516"></div>
+            <div class="swatch-label">Gold 1100</div>
+          </div>
+        </div>
+
+        <h3>Neutral Colors</h3>
+
+        <div class="swatches">
+          <div>
+            <div class="swatch" style="background:#FFFFFF"></div>
+            <div class="swatch-label">White</div>
+          </div>
+
+          <div>
+            <div class="swatch" style="background:#E0E0E0"></div>
+            <div class="swatch-label">Neutral 200</div>
+          </div>
+
+          <div>
+            <div class="swatch" style="background:#A8A8A8"></div>
+            <div class="swatch-label">Neutral 500</div>
+          </div>
+
+          <div>
+            <div class="swatch" style="background:#757575"></div>
+            <div class="swatch-label">Neutral 700</div>
+          </div>
+
+          <div>
+            <div class="swatch" style="background:#444444"></div>
+            <div class="swatch-label">Neutral 900</div>
+          </div>
+
+          <div>
+            <div class="swatch" style="background:#141414"></div>
+            <div class="swatch-label">Neutral 1100</div>
+          </div>
+        </div>
+
+        <p class="caption">
+          Selected examples from the Aquitania brand and neutral palettes.
+          See the original palette image for the complete color scales.
+        </p>
+      </section>
+
+
+      <!-- TYPOGRAPHY -->
+
+      <section id="typography">
+        <h2>Typography</h2>
+
+        <p>
+          A custom font pairing was selected to help better convey
+          the luxury feel of the experience. The primary and
+          secondary fonts are shown below.
+        </p>
+
+        <div class="type-samples">
+
+          <div class="type-box">
+            <div class="serif-sample">Cormorant Garamond</div>
+
+            <h3>Primary Typeface</h3>
+
+            <p>Use for:</p>
+
+            <ul>
+              <li>Hero headlines</li>
+              <li>Section titles</li>
+              <li>Editorial content</li>
+              <li>Storytelling</li>
+            </ul>
+          </div>
+
+          <div class="type-box">
+            <div class="sans-sample">Manrope</div>
+
+            <h3>Secondary Typeface</h3>
+
+            <p>Use for:</p>
+
+            <ul>
+              <li>Body text</li>
+              <li>Navigation</li>
+              <li>Buttons</li>
+              <li>Forms</li>
+              <li>Cards</li>
+              <li>Functional elements</li>
+            </ul>
+          </div>
+
+        </div>
+
+        <div class="wide">
+          <div class="placeholder">
+            Typography Specimen / Font Hierarchy<br>
+            <small>images/aquitania-typography.jpg</small>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- CARDS -->
+
+      <section id="cards">
+        <h2>Cards</h2>
+
+        <div class="split">
+          <div>
+            <p>
+              As part of the design system, a cleaned-up card
+              version was suggested as an outline.
+            </p>
+
+            <p>
+              Other proposed cards follow similar update conventions,
+              with increased icon usage and better spacing.
+            </p>
+          </div>
+
+          <div class="visual placeholder">
+            Original and Updated Card Designs<br>
+            <small>images/aquitania-cards.jpg</small>
+          </div>
+        </div>
+
+        <div class="wide">
+          <div class="placeholder">
+            Full Card Design System<br>
+            <small>images/aquitania-card-components.jpg</small>
+          </div>
+        </div>
+
+        <p class="caption">
+          Examples of standardized card layouts and component variations.
+        </p>
+      </section>
+
+
+      <!-- BUTTONS -->
+
+      <section id="buttons">
+        <h2>Buttons</h2>
+
+        <div class="split">
+          <div>
+            <p>
+              More accessible buttons were included as part of
+              the design system.
+            </p>
+
+            <p>
+              Four main states were designed: default, hover,
+              focus (for screen readers), and disabled.
+            </p>
+
+            <p>
+              Two primary button styles from the design system
+              are shown alongside their various states.
+            </p>
+          </div>
+
+          <div class="visual placeholder">
+            Button Component States<br>
+            <small>images/aquitania-button-states.jpg</small>
+          </div>
+        </div>
+
+        <h3>Primary Button Styles</h3>
+
+        <div class="buttons">
+          <span class="sample-button primary">Learn more</span>
+          <span class="sample-button">Learn more</span>
+          <span class="sample-button gold">Learn more</span>
+        </div>
+
+        <h3>Navigation Buttons</h3>
+
+        <p>
+          Navigation buttons were also optimized as part of
+          the design system. They are now colorized and
+          emboldened to improve visibility.
+        </p>
+
+        <div class="wide">
+          <div class="placeholder">
+            Navigation Button Comparison<br>
+            <small>images/aquitania-navigation-buttons.jpg</small>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- COMPONENT APPLICATION -->
+
+      <section id="application">
+        <h2>Applying the Design System</h2>
+
+        <p>
+          The new design conventions were applied across
+          different areas of the Cunard experience.
+        </p>
+
+        <div class="wide">
+          <div class="placeholder">
+            Voyage Page / Website Example<br>
+            <small>images/aquitania-voyage-page.jpg</small>
+          </div>
+        </div>
+
+        <div class="split">
+          <div class="visual placeholder">
+            Queen Anne Page Example<br>
+            <small>images/aquitania-queen-anne.jpg</small>
+          </div>
+
+          <div>
+            <h3>Meet the Cunard Queens</h3>
+
+            <p>Queen Anne</p>
+
+            <p>
+              Experience a blend of classic and contemporary on board
+              Queen Anne. With luxurious flourishes enhanced by
+              stylish décor, sail the world in unparalleled comfort.
+            </p>
+
+            <p>Discover Queen Anne.</p>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- USER TESTING -->
+
+      <section id="testing">
+        <h2>User Testing</h2>
+
+        <div class="split">
+          <div>
+            <p>
+              As with any digital product, we felt it important
+              to user test our early versions to make sure we
+              were hitting the mark.
+            </p>
+
+            <p>
+              Our results came back mostly positive. Some edits
+              needed to be made in terms of labeling and organization,
+              but no major roadblocks were discovered.
+            </p>
+          </div>
+
+          <div class="visual placeholder">
+            User Testing Examples<br>
+            <small>images/aquitania-user-testing.jpg</small>
+          </div>
+        </div>
+
+        <div class="wide">
+          <div class="placeholder">
+            User Testing Screens / Feedback<br>
+            <small>images/aquitania-testing-results.jpg</small>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- FINAL RESULT -->
+
+      <section id="final-result">
+        <h2>See Aquitania in Action!</h2>
+
+        <p>
+          The Aquitania design system brings together the
+          components, visual language, and conventions needed
+          to create a more consistent Cunard experience.
+        </p>
+
+        <div class="wide">
+          <div class="placeholder">
+            Final Website / Aquitania in Action<br>
+            <small>images/aquitania-final-website.jpg</small>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- BEFORE AND AFTER -->
+
+      <section id="before-after">
+        <h2>Before and After</h2>
+
+        <p>
+          A visual comparison of the original Cunard experience
+          against the proposed Aquitania design system.
+        </p>
+
+        <div class="comparison">
+
+          <div>
+            <h3>Original</h3>
+            <div class="placeholder">
+              Original Website Screenshot<br>
+              <small>images/cunard-before.jpg</small>
+            </div>
+          </div>
+
+          <div>
+            <h3>With Aquitania</h3>
+            <div class="placeholder">
+              Redesigned Website Screenshot<br>
+              <small>images/aquitania-after.jpg</small>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="comparison">
+
+          <div>
+            <h3>Original</h3>
+            <div class="placeholder">
+              Original Component<br>
+              <small>images/cunard-before-2.jpg</small>
+            </div>
+          </div>
+
+          <div>
+            <h3>With Aquitania</h3>
+            <div class="placeholder">
+              Updated Component<br>
+              <small>images/aquitania-after-2.jpg</small>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+
+      <!-- ADOPTION -->
+
+      <section id="adoption">
+        <h2>How Can We Ensure the Adoption of Aquitania Within Our Organization?</h2>
+
+        <p>
+          Successful implementation requires more than creating
+          the system itself. The organization must also understand,
+          adopt, and contribute to its continued development.
+        </p>
+
+        <div class="steps">
+
+          <div class="step">
+            <strong>01</strong>
+
+            <p>
+              Ensure PMs and team leads understand the value
+              a design system brings so they can champion its
+              usage within their teams.
+            </p>
+          </div>
+
+          <div class="step">
+            <strong>02</strong>
+
+            <p>
+              Provide onboarding training to designers
+              and developers.
+            </p>
+          </div>
+
+          <div class="step">
+            <strong>03</strong>
+
+            <p>
+              Create an environment where everyone can easily
+              share feedback, suggest improvements, and contribute
+              to improving the design system.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <a class="back" href="projects.html">← Back to Projects</a>
+
+</main>
+
+<footer>
+  <div class="container">© Zach Hojeibane</div>
+</footer>
+
+<!-- ACTIVE SECTION HIGHLIGHT -->
+
+<script>
+  const sections = document.querySelectorAll(
+    ".hero, .project-content section"
+  );
+
+  const menuLinks = document.querySelectorAll(".section-menu a");
+
+  const observer = new IntersectionObserver((entries) => {
+
+    const visibleSections = entries
+      .filter(entry => entry.isIntersecting)
+      .sort((a, b) =>
+        a.boundingClientRect.top - b.boundingClientRect.top
+      );
+
+    if (visibleSections.length > 0) {
+
+      const currentId = visibleSections[0].target.id;
+
+      menuLinks.forEach(link => {
+        link.classList.toggle(
+          "active",
+          link.getAttribute("href") === "#" + currentId
+        );
+      });
+
+    }
+
+  }, {
+    rootMargin: "-15% 0px -70% 0px",
+    threshold: 0
+  });
+
+  sections.forEach(section => observer.observe(section));
+</script>
+
+</body>
+</html>

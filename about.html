@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About — Zach Hojeibane</title>
+
+  <style>
+    :root {
+      --bg: #080B08;
+      --green: #39FF14;
+      --muted: #A1D995;
+      --hover: #B6FF9B;
+      --panel: #101710;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--green);
+      font-family: Arial, sans-serif;
+      line-height: 1.7;
+    }
+
+    .container {
+      width: min(1100px, 90%);
+      margin: auto;
+    }
+
+    header {
+      border-bottom: 1px solid #234323;
+      padding: 22px 0;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    a {
+      color: var(--green);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--hover);
+    }
+
+    .brand {
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    main {
+      padding: 70px 0;
+    }
+
+    h1, h2, h3 {
+      color: var(--green);
+    }
+
+    h1 {
+      font-size: clamp(40px, 6vw, 64px);
+      line-height: 1.1;
+    }
+
+    h2 {
+      font-size: 36px;
+    }
+
+    p {
+      color: var(--muted);
+      max-width: 750px;
+    }
+
+    .placeholder {
+      background: var(--panel);
+      border: 1px solid var(--green);
+      border-radius: 12px;
+      padding: 50px 20px;
+      text-align: center;
+      margin: 30px 0;
+      color: var(--green);
+    }
+
+    .placeholder small {
+      color: var(--muted);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 35px;
+      margin: 45px 0;
+    }
+
+    .two-col > div {
+      border-top: 1px solid #234323;
+      padding-top: 15px;
+    }
+
+    footer {
+      border-top: 1px solid #234323;
+      padding: 25px 0;
+      color: var(--muted);
+    }
+
+    @media (max-width: 600px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="index.html">The Hojeibane way.</a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="connect.html">Connect</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section id="about">
+    <h1>About</h1>
+
+    <div class="placeholder">
+      Portrait goes here<br>
+      <small>Add your portrait image here.</small>
+    </div>
+
+    <p>My design life is centered around digital product optimization. My work over the past three years has been utilized by businesses to help bolster the usability of their digital systems, as well as optimize user flows to increase operational efficiency and excellence. </p>
+
+    <p>Guess what</p>
+
+    <div class="two-col">
+      <div>
+        <h3>Skills</h3>
+        <p>Product design, front-end development, prototyping</p>
+      </div>
+
+      <div>
+        <h3>Experience</h3>
+        <p>Company Name, Role, 2022–Present</p>
+      </div>
+    </div>
+
+    <h3>Beyond work</h3>
+    <p>Cyclist, tennis player/coach, lover of business. Athletics, the outdoors (city & country), and quality time with family and friends is the center of my life outside of design. </p>
+  </section>
+</main>
+
+<footer>
+  <div class="container">© Zach Hojeibane</div>
+</footer>
+
+</body>
+</html>
