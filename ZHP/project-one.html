@@ -1,0 +1,607 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ARLIS Site Redesign — Zach Hojeibane</title>
+
+  <style>
+    :root {
+      --bg: #080B08;
+      --green: #39FF14;
+      --muted: #A1A1A1;
+      --hover: #B6FF9B;
+      --panel: #101710;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--green);
+      font-family: Arial, sans-serif;
+      line-height: 1.7;
+    }
+
+    .container {
+      width: min(1300px, 94%);
+      margin: auto;
+    }
+
+    header {
+      border-bottom: 1px solid #234323;
+      padding: 22px 0;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    a {
+      color: var(--green);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--hover);
+    }
+
+    .brand {
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    main {
+      padding: 50px 0 70px;
+    }
+
+    h1, h2, h3 {
+      color: var(--green);
+    }
+
+    h1 {
+      font-size: clamp(40px, 6vw, 64px);
+      line-height: 1.1;
+    }
+
+    h2 {
+      font-size: 30px;
+      margin-top: 0;
+    }
+
+    p {
+      color: var(--muted);
+      max-width: 800px;
+    }
+
+    ul {
+      color: var(--muted);
+    }
+
+    .lead {
+      font-size: 19px;
+    }
+
+    .eyebrow {
+      color: var(--green);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 13px;
+    }
+
+    .back {
+      display: inline-block;
+      margin: 15px 0 30px;
+    }
+
+    .placeholder {
+      background: var(--panel);
+      border: 1px solid var(--green);
+      border-radius: 12px;
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 25px;
+      color: var(--green);
+    }
+
+    .placeholder small {
+      color: var(--muted);
+    }
+
+    /* PAGE LAYOUT */
+
+    .project-layout {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr);
+      gap: 30px;
+      align-items: start;
+    }
+
+    /* LEFT-HAND OVERVIEW MENU */
+
+    .section-menu {
+      grid-column: 1;
+      grid-row: 1;
+      position: sticky;
+      top: 50px;
+      align-self: start;
+
+      /* Slightly lower initial position */
+      margin-top: 150px;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      padding: 0;
+      width: 100%;
+    }
+
+    .section-menu-title {
+      color: var(--green);
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin: 0 0 12px;
+    }
+
+    .section-menu a {
+      display: block;
+      color: #999999;
+      font-size: 12px;
+      line-height: 1.4;
+      padding: 7px 0;
+      border-left: 2px solid transparent;
+      padding-left: 9px;
+      margin: 3px 0;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    /* Hover state */
+
+    .section-menu a:hover {
+      color: var(--hover);
+    }
+
+    /* Selected section */
+
+    .section-menu a.active {
+      color: var(--green);
+      border-left-color: var(--green);
+      font-weight: bold;
+    }
+
+    /* RIGHT-HAND PROJECT CONTENT */
+
+    .project-content {
+      grid-column: 2;
+      grid-row: 1;
+      min-width: 0;
+    }
+
+    /* PRODUCT SNAPSHOT HERO */
+
+    .project-hero {
+      margin-bottom: 60px;
+      scroll-margin-top: 30px;
+    }
+
+    .project-hero h1 {
+      margin-top: 10px;
+    }
+
+    .project-hero .placeholder {
+      min-height: 380px;
+      margin: 35px 0 0;
+    }
+
+    /* PROJECT SECTIONS */
+
+    .content section {
+      border-top: 1px solid #234323;
+      padding: 40px 0;
+      scroll-margin-top: 30px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+      margin-top: 25px;
+    }
+
+    .text-panels {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+      margin-top: 25px;
+    }
+
+    .text-panel {
+      background: var(--panel);
+      border: 1px solid #234323;
+      border-radius: 12px;
+      padding: 25px;
+    }
+
+    .text-panel h3 {
+      margin-top: 0;
+    }
+
+    .text-panel p {
+      margin-bottom: 0;
+    }
+
+    .caption {
+      font-size: 14px;
+      margin-top: 10px;
+    }
+
+    footer {
+      border-top: 1px solid #234323;
+      padding: 25px 0;
+      color: var(--muted);
+    }
+
+    /* TABLET AND MOBILE */
+
+    @media (max-width: 850px) {
+      .project-layout {
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+
+      .section-menu {
+        grid-column: 1;
+        grid-row: 1;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+
+        /* Reset desktop spacing */
+        margin-top: 0;
+
+        margin-bottom: 15px;
+        padding: 12px 0;
+        background: var(--bg);
+      }
+
+      .section-menu-title {
+        margin-bottom: 8px;
+      }
+
+      .section-menu-links {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        padding-bottom: 5px;
+      }
+
+      .section-menu a {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        border-left: none;
+        border-bottom: 2px solid transparent;
+        margin: 0;
+        padding: 7px 9px;
+      }
+
+      .section-menu a.active {
+        border-left: none;
+        border-bottom-color: var(--green);
+      }
+
+      .project-content {
+        grid-column: 1;
+        grid-row: 2;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .gallery,
+      .text-panels {
+        grid-template-columns: 1fr;
+      }
+
+      .nav {
+        align-items: flex-start;
+      }
+
+      .nav-links {
+        gap: 15px;
+      }
+
+      main {
+        padding-top: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="index.html">The Hojeibane way.</a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="connect.html">Connect</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <a class="back" href="projects.html">← Back to Projects</a>
+
+  <div class="project-layout">
+
+    <!-- LEFT-HAND OVERVIEW MENU -->
+
+    <aside class="section-menu" aria-label="Overview">
+
+      <p class="section-menu-title">Overview</p>
+
+      <nav class="section-menu-links">
+        <a href="#product-snapshot" class="active">Product Snapshot</a>
+        <a href="#goals">Goals</a>
+        <a href="#understanding">Understanding the client</a>
+        <a href="#constraints">Design Constraints</a>
+        <a href="#data-collection">Data Collection Stage</a>
+        <a href="#findings">Data based findings</a>
+        <a href="#final-result">Final result</a>
+        <a href="#additional-images">Additional images</a>
+        <a href="#reflection">Reflection</a>
+      </nav>
+
+    </aside>
+
+    <!-- RIGHT-HAND PROJECT CONTENT -->
+
+    <div class="project-content">
+
+      <!-- PRODUCT SNAPSHOT HERO -->
+
+      <section class="project-hero" id="product-snapshot">
+
+        <div class="eyebrow">Zach Hojeibane Project 1</div>
+
+        <h1>ARLIS Site Redesign</h1>
+
+        <p class="lead">
+          Hired to solve functionally core usability issues, and enhance the digital reflection of their society at a cultural level.
+        </p>
+
+        <div class="placeholder">
+          Product video snapshot goes here<br>
+          <small>Example video path: videos/arlis-product-snapshot.mp4</small>
+        </div>
+
+      </section>
+
+      <!-- PROJECT SECTIONS -->
+
+      <article class="content">
+
+        <section id="goals">
+          <h2>Goals</h2>
+
+          <p>Redesign the organization of the society website with a focus on:</p>
+
+          <ul>
+            <li>General Information Architecture</li>
+            <li>Page Discoverability</li>
+            <li>Accessibility</li>
+            <li>Presenting ARLIS as an active and welcoming organization</li>
+          </ul>
+        </section>
+
+        <section id="understanding">
+          <h2>Understanding the client</h2>
+
+          <p>
+            ARLIS is a leading art librarianship organization. The core group of 500+ members consistently report usability issues. They need a designer to help optimize their site.
+          </p>
+
+          <h3>How can we help them?</h3>
+
+          <p>Via intensive user interviews, data analytics, and creativity!</p>
+        </section>
+
+        <section id="constraints">
+          <h2>Design Constraints</h2>
+
+          <p>As with any project, this one was not without constraints:</p>
+
+          <ul>
+            <li>Financial: ARLIS is a non-profit, and doesn't have a large budget.</li>
+            <li>Temporal: Sub 6 month timeframe.</li>
+            <li>Software: Constrained to template web builder software (NOVI) used by the client.</li>
+          </ul>
+        </section>
+
+        <section id="data-collection">
+          <h2>Data Collection Stage</h2>
+
+          <h3>Extensive Preliminary User Interviews</h3>
+
+          <p>
+            By interviewing core members as well as uninitiated, we were able to create a large data set. It painted a clear picture of the ARLIS organization. One that is not currently reflected in their digital footprint.
+          </p>
+
+          <div class="gallery">
+
+            <div>
+              <div class="placeholder">Process image 1</div>
+              <p class="caption">
+                A total of 6 user interviews was conducted within the "member" group.
+              </p>
+            </div>
+
+            <div>
+              <div class="placeholder">Process image 2</div>
+              <p class="caption">
+                Another 6 interviews were conducted with prospective and new members.
+              </p>
+            </div>
+
+          </div>
+
+          <h3>Website content Audit</h3>
+          <p></p>
+        </section>
+
+        <section id="findings">
+          <h2>Data based findings</h2>
+
+          <p>Over the course of our synthesis, we discovered some unavoidable trends.</p>
+
+          <div class="gallery">
+
+            <div>
+              <div class="placeholder">Process image 1</div>
+              <p class="caption">
+                A total of 6 user interviews was conducted within the "member" group.
+              </p>
+            </div>
+
+            <div>
+              <div class="placeholder">Process image 2</div>
+              <p class="caption">
+                Another 6 interviews were conducted with prospective and new members.
+              </p>
+            </div>
+
+          </div>
+
+          <div class="text-panels" aria-label="Key findings">
+
+            <article class="text-panel">
+              <h3>Unclear Information Architecture</h3>
+              <p>Add the first key finding, insight, or takeaway here.</p>
+            </article>
+
+            <article class="text-panel">
+              <h3>Gaps in content discoverability</h3>
+              <p>Add the second key finding, insight, or takeaway here.</p>
+            </article>
+
+            <article class="text-panel">
+              <h3>Limited visibility of the ARLIS/NA communities</h3>
+              <p>Add the third key finding, insight, or takeaway here.</p>
+            </article>
+
+          </div>
+        </section>
+
+        <section id="final-result">
+          <h2>Final result</h2>
+
+          <p>Describe the finished project and its outcome.</p>
+
+          <div class="placeholder">Final result image or screenshot</div>
+        </section>
+
+        <section id="additional-images">
+          <h2>Additional images</h2>
+
+          <p>Use this space for more screenshots, photos, diagrams, or mockups.</p>
+
+          <div class="gallery">
+
+            <div>
+              <div class="placeholder">Additional image 1</div>
+              <p class="caption">Image caption.</p>
+            </div>
+
+            <div>
+              <div class="placeholder">Additional image 2</div>
+              <p class="caption">Image caption.</p>
+            </div>
+
+          </div>
+        </section>
+
+        <section id="reflection">
+          <h2>Reflection</h2>
+
+          <p>Write what you learned, what worked well, and what you might improve.</p>
+        </section>
+
+      </article>
+
+    </div>
+
+  </div>
+
+  <a class="back" href="projects.html">← Back to Projects</a>
+
+</main>
+
+<footer>
+  <div class="container">© Zach Hojeibane</div>
+</footer>
+
+<!-- ACTIVE SECTION HIGHLIGHT -->
+
+<script>
+  const sections = document.querySelectorAll(
+    ".project-hero, .content section"
+  );
+
+  const menuLinks = document.querySelectorAll(".section-menu a");
+
+  const observer = new IntersectionObserver((entries) => {
+
+    const visibleSections = entries
+      .filter(entry => entry.isIntersecting)
+      .sort((a, b) =>
+        a.boundingClientRect.top - b.boundingClientRect.top
+      );
+
+    if (visibleSections.length > 0) {
+
+      const currentId = visibleSections[0].target.id;
+
+      menuLinks.forEach(link => {
+        link.classList.toggle(
+          "active",
+          link.getAttribute("href") === "#" + currentId
+        );
+      });
+
+    }
+
+  }, {
+    rootMargin: "-15% 0px -70% 0px",
+    threshold: 0
+  });
+
+  sections.forEach(section => observer.observe(section));
+</script>
+
+</body>
+</html>
