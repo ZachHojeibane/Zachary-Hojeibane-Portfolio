@@ -5,19 +5,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Zach Hojeibane — Portfolio</title>
+
   <link rel="stylesheet" href="styles.css">
 
+  <!-- LOAD SAVED THEME -->
   <script>
-    // Remember the visitor's selected theme.
     try {
-      const savedTheme = localStorage.getItem("portfolio-theme");
-      if (savedTheme === "mono") {
+      if (localStorage.getItem("portfolio-theme") === "mono") {
         document.documentElement.setAttribute("data-theme", "mono");
       }
     } catch (error) {}
   </script>
 
   <style>
+    /* THEME COLORS */
+
     :root {
       --bg: #080B08;
       --green: #39FF14;
@@ -40,6 +42,8 @@
       --accent-secondary: #D62828;
     }
 
+    /* GENERAL STYLES */
+
     * {
       box-sizing: border-box;
     }
@@ -50,7 +54,8 @@
       transition: background 0.25s, color 0.25s;
     }
 
-    header, footer {
+    header,
+    footer {
       background: var(--bg) !important;
       border-color: var(--border) !important;
     }
@@ -68,61 +73,95 @@
       color: var(--hover);
     }
 
+    .muted {
+      color: var(--muted);
+    }
+
+    /* HERO SECTION */
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7.5px;
+      padding: 17.5px 0;
+      border-top: 0;
+    }
+
+    /* HERO IMAGE */
+
+    .hero-image {
+      width: 100%;
+      height: 375px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* HERO TITLE */
+
+    .hero .eyebrow {
+      margin: 0;
+      align-self: center;
+    }
+
     .hero-title {
-      font-size: clamp(65px, 11vw, 150px);
+      margin: 0;
+      font-size: clamp(65px, 8vw, 120px);
       font-weight: 900;
       line-height: 0.95;
       letter-spacing: -5px;
       color: transparent !important;
       -webkit-text-stroke: 2px var(--green);
-      margin: 40px 0;
+      text-align: center;
     }
 
-    [data-theme="mono"] .hero-title {
-      -webkit-text-stroke: 2px #111111;
+    /* CONTENT BELOW HERO */
+
+    .hero-content {
+      width: 100%;
+      padding: 25px 0 45px;
     }
 
-    .muted {
-      color: var(--muted);
-    }
-
-    .hero {
-      border-color: var(--border);
+    .hero-content .lead {
+      font-size: 1.2em;
     }
 
     .placeholder {
-      border: 1px solid var(--border);
-      color: var(--green);
-      background-color: var(--panel);
       padding: 40px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--green);
       text-align: center;
     }
 
-    .nav-links a {
-      color: var(--accent);
-    }
-
-    .nav-links a:hover {
-      color: var(--hover);
-    }
+    /* THEME SWITCHER */
 
     .theme-area {
-      text-align: center;
       padding: 35px 20px 45px;
       border-top: 1px solid var(--border);
+      text-align: center;
     }
 
     .theme-area p {
-      color: var(--muted);
       margin-bottom: 15px;
+      color: var(--muted);
     }
 
     .theme-toggle {
-      background: var(--panel);
-      color: var(--green);
+      padding: 13px 25px;
       border: 1px solid var(--accent);
       border-radius: 30px;
-      padding: 13px 25px;
+      background: var(--panel);
+      color: var(--green);
       font-size: 15px;
       font-weight: bold;
       cursor: pointer;
@@ -133,101 +172,148 @@
       border-color: var(--accent-secondary);
       color: var(--hover);
     }
+
+    /* MOBILE LAYOUT */
+
+    @media (max-width: 750px) {
+      .hero-image {
+        height: auto;
+      }
+
+      .hero-image img {
+        width: 100%;
+        height: auto;
+        max-height: 550px;
+      }
+
+      .hero-title {
+        font-size: clamp(55px, 12vw, 90px);
+      }
+
+      .hero-content {
+        padding-top: 15px;
+      }
+    }
   </style>
 </head>
 
 <body>
 
-<header>
-  <div class="container nav">
-    <a class="brand" href="index.html">The Hojeibane way.</a>
+  <!-- HEADER -->
 
-    <nav class="nav-links" aria-label="Main navigation">
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="projects.html">Projects</a>
-      <a href="connect.html">Connect</a>
-    </nav>
-  </div>
-</header>
+  <header>
+    <div class="container nav">
 
-<main class="container">
+      <a class="brand" href="index.html">The Hojeibane way.</a>
 
-  <section class="hero" id="home" style="border-top:0">
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="connect.html">Connect</a>
+      </nav>
 
-    <div class="eyebrow">Portfolio</div>
-
-    <h1 class="hero-title">The Hojeibane way.</h1>
-
-    <p class="lead">
-      (Pronounced Hoja-Bane). I am a freelance UX and digital product designer. Thanks for checking out my work!
-    </p>
-
-    <p>
-      <a href="projects.html">My skillset includes:</a>
-    </p>
-
-    <div class="placeholder">
-      UX research, UX Writing, Wireframing, AI Expert (chatGPT, claude). 
-      
-      
     </div>
+  </header>
 
-    <h3>Currently</h3>
+  <main class="container">
 
-    <p class="muted">
-      In addition to my exciting projects, I am currently completing a graduate degree in information experience design at Pratt Institute in NYC. Please connect with me!
-    </p>
+    <!-- HERO: IMAGE ABOVE TITLE -->
+
+    <section class="hero" id="home">
+
+      <div class="hero-image">
+        <img
+          src="images/ZachPic2.png"
+          alt="Portrait of Zach Hojeibane in front of the George Washington Bridge with his road bicycle"
+        >
+      </div>
+
+      <div class="eyebrow">Portfolio</div>
+
+      <h1 class="hero-title">The Hojeibane way.</h1>
+
+    </section>
+
+    <!-- INTRODUCTION AND SKILLS -->
+
+    <section class="hero-content">
+
+      <p class="lead">
+        (Pronounced Hoja-Bane). I am a freelance UX and digital product designer. Thanks for checking out my work!
+      </p>
+
+      <p>
+        <a href="projects.html">My skillset includes:</a>
+      </p>
+
+      <div class="placeholder">
+        UX research, UX Writing, Wireframing, AI Expert (chatGPT, claude).
+      </div>
+
+      <h3>Currently</h3>
+
+      <p class="muted">
+        In addition to my exciting projects, I am currently completing a graduate degree in information experience design at Pratt Institute in NYC. Please connect with me!
+      </p>
+
+    </section>
+
+  </main>
+
+  <!-- THEME SWITCHER -->
+
+  <section class="theme-area">
+
+    <p>Choose your visual theme</p>
+
+    <button class="theme-toggle" id="themeToggle" type="button">
+      Switch to monochrome
+    </button>
 
   </section>
 
-</main>
+  <!-- FOOTER -->
 
-<!-- Theme switch -->
-<div class="theme-area">
-  <p>Choose your visual theme</p>
-  <button class="theme-toggle" id="themeToggle" type="button">
-    Switch to monochrome
-  </button>
-</div>
+  <footer>
+    <div class="container">© Zach Hojeibane</div>
+  </footer>
 
-<footer>
-  <div class="container">© Zach Hojeibane</div>
-</footer>
+  <!-- THEME SWITCHING SCRIPT -->
 
-<script>
-  const themeToggle = document.getElementById("themeToggle");
+  <script>
+    const root = document.documentElement;
+    const themeToggle = document.getElementById("themeToggle");
 
-  function updateThemeButton() {
-    const isMono =
-      document.documentElement.getAttribute("data-theme") === "mono";
+    function updateThemeButton() {
+      const isMono = root.getAttribute("data-theme") === "mono";
 
-    themeToggle.textContent = isMono
-      ? "Switch to Matrix"
-      : "Switch to monochrome";
-  }
+      themeToggle.textContent = isMono
+        ? "Switch to Matrix"
+        : "Switch to monochrome";
 
-  themeToggle.addEventListener("click", function () {
-    const isMono =
-      document.documentElement.getAttribute("data-theme") === "mono";
-
-    const newTheme = isMono ? "green" : "mono";
-
-    if (newTheme === "mono") {
-      document.documentElement.setAttribute("data-theme", "mono");
-    } else {
-      document.documentElement.removeAttribute("data-theme");
+      themeToggle.setAttribute("aria-pressed", isMono);
     }
 
-    try {
-      localStorage.setItem("portfolio-theme", newTheme);
-    } catch (error) {}
+    themeToggle.addEventListener("click", function () {
+      const isMono = root.getAttribute("data-theme") === "mono";
+      const newTheme = isMono ? "green" : "mono";
+
+      if (newTheme === "mono") {
+        root.setAttribute("data-theme", "mono");
+      } else {
+        root.removeAttribute("data-theme");
+      }
+
+      try {
+        localStorage.setItem("portfolio-theme", newTheme);
+      } catch (error) {}
+
+      updateThemeButton();
+    });
 
     updateThemeButton();
-  });
-
-  updateThemeButton();
-</script>
+  </script>
 
 </body>
 </html>
