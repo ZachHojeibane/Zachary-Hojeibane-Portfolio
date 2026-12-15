@@ -112,6 +112,8 @@
       margin: 15px 0 30px;
     }
 
+    /* GENERAL IMAGE PLACEHOLDERS */
+
     .placeholder {
       background: var(--panel);
       border: 1px solid var(--green);
@@ -146,8 +148,6 @@
       position: sticky;
       top: 50px;
       align-self: start;
-
-      /* Slightly lower initial position */
       margin-top: 150px;
       background: transparent;
       border: none;
@@ -170,20 +170,15 @@
       color: #999999;
       font-size: 12px;
       line-height: 1.4;
-      padding: 7px 0;
+      padding: 7px 0 7px 9px;
       border-left: 2px solid transparent;
-      padding-left: 9px;
       margin: 3px 0;
       transition: color 0.2s ease, border-color 0.2s ease;
     }
 
-    /* Hover state */
-
     .section-menu a:hover {
       color: var(--hover);
     }
-
-    /* Selected section */
 
     .section-menu a.active {
       color: var(--green);
@@ -210,9 +205,26 @@
       margin-top: 10px;
     }
 
-    .project-hero .placeholder {
+    /* ARLIS MAIN LOGO IMAGE */
+
+    .snapshot-image {
       min-height: 380px;
       margin: 35px 0 0;
+      padding: 25px;
+      background: var(--panel);
+      border: 1px solid var(--green);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .snapshot-image img {
+      display: block;
+      width: 100%;
+      max-height: 450px;
+      object-fit: contain;
     }
 
     /* PROJECT SECTIONS */
@@ -277,10 +289,7 @@
         position: sticky;
         top: 0;
         z-index: 10;
-
-        /* Reset desktop spacing */
         margin-top: 0;
-
         margin-bottom: 15px;
         padding: 12px 0;
         background: var(--bg);
@@ -333,6 +342,11 @@
 
       main {
         padding-top: 25px;
+      }
+
+      .snapshot-image {
+        min-height: 250px;
+        padding: 15px;
       }
     }
   </style>
@@ -395,9 +409,13 @@
           Hired to solve functionally core usability issues, and enhance the digital reflection of their society at a cultural level.
         </p>
 
-        <div class="placeholder">
-          Product video snapshot goes here<br>
-          <small>Example video path: videos/arlis-product-snapshot.mp4</small>
+        <!-- ARLIS MAIN LOGO -->
+
+        <div class="snapshot-image">
+          <img
+            src="images/ARLIS%20-%20Main%20logo.png"
+            alt="ARLIS main logo"
+          >
         </div>
 
       </section>
