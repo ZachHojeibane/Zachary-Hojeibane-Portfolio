@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -12,6 +13,8 @@
       --muted: #A1D995;
       --hover: #B6FF9B;
       --panel: #101710;
+      --border: #234323;
+      --text: #FFFFFF;
     }
 
     * {
@@ -21,106 +24,156 @@
     body {
       margin: 0;
       background: var(--bg);
-      color: var(--green);
+      color: var(--text);
       font-family: Arial, sans-serif;
-      line-height: 1.7;
-    }
-
-    .container {
-      width: min(1100px, 90%);
-      margin: auto;
-    }
-
-    header {
-      border-bottom: 1px solid #234323;
-      padding: 22px 0;
-    }
-
-    .nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 20px;
+      line-height: 1.6;
     }
 
     a {
-      color: var(--green);
+      color: inherit;
       text-decoration: none;
     }
 
-    a:hover {
-      color: var(--hover);
+    /* HEADER */
+
+    header {
+      width: min(1100px, 90%);
+      margin: 0 auto;
+      padding: 28px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
     }
 
     .brand {
+      color: var(--green);
       font-size: 20px;
       font-weight: bold;
     }
 
-    .nav-links {
+    nav {
       display: flex;
-      gap: 25px;
-      flex-wrap: wrap;
+      gap: 28px;
     }
 
-    main {
-      padding: 70px 0;
+    nav a {
+      color: var(--muted);
+      font-size: 14px;
+      transition: color 0.3s ease;
     }
 
-    h1, h2, h3 {
+    nav a:hover,
+    nav a.active {
       color: var(--green);
     }
 
+    /* MAIN CONTENT */
+
+    main {
+      width: min(1100px, 90%);
+      margin: 70px auto;
+    }
+
     h1 {
-      font-size: clamp(40px, 6vw, 64px);
-      line-height: 1.1;
+      color: var(--green);
+      font-size: clamp(38px, 6vw, 64px);
+      margin: 0 0 35px;
     }
 
     h2 {
-      font-size: 36px;
+      color: var(--green);
+      font-size: 24px;
+      margin-top: 45px;
+      margin-bottom: 12px;
     }
 
     p {
       color: var(--muted);
       max-width: 750px;
+      font-size: 16px;
+      line-height: 1.8;
     }
 
-    .placeholder {
+    /* PORTRAIT IMAGE */
+
+    .portrait-container {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      height: 480px;
+      margin: 0 0 40px;
+      overflow: hidden;
       background: var(--panel);
-      border: 1px solid var(--green);
-      border-radius: 12px;
-      padding: 50px 20px;
-      text-align: center;
-      margin: 30px 0;
-      color: var(--green);
+      border: 1px solid var(--border);
     }
 
-    .placeholder small {
-      color: var(--muted);
+    .portrait-container img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+
+      filter: grayscale(100%) brightness(0.55);
+
+      transition:
+        filter 0.45s ease,
+        transform 0.45s ease;
     }
 
-    .two-col {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 35px;
-      margin: 45px 0;
+    /* DARK OVERLAY */
+
+    .portrait-container::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(8, 11, 8, 0.22);
+      backdrop-filter: blur(2px);
+      opacity: 1;
+      pointer-events: none;
+      transition: opacity 0.45s ease;
     }
 
-    .two-col > div {
-      border-top: 1px solid #234323;
-      padding-top: 15px;
+    /* PERMANENT REVEAL */
+
+    .portrait-container.revealed img {
+      filter: grayscale(0%) brightness(1);
+      transform: scale(1.02);
     }
+
+    .portrait-container.revealed::after {
+      opacity: 0;
+    }
+
+    /* FOOTER */
 
     footer {
-      border-top: 1px solid #234323;
-      padding: 25px 0;
+      width: min(1100px, 90%);
+      margin: 80px auto 30px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
       color: var(--muted);
+      font-size: 13px;
     }
 
-    @media (max-width: 600px) {
-      .two-col {
-        grid-template-columns: 1fr;
+    /* MOBILE */
+
+    @media (max-width: 650px) {
+      header {
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      nav {
+        gap: 18px;
+      }
+
+      main {
+        margin-top: 45px;
+      }
+
+      .portrait-container {
+        height: 380px;
       }
     }
   </style>
@@ -128,52 +181,69 @@
 
 <body>
 
-<header>
-  <div class="container nav">
-    <a class="brand" href="index.html">The Hojeibane way.</a>
+  <header>
+    <a href="index.html" class="brand">The Hojeibane way.</a>
 
-    <nav class="nav-links" aria-label="Main navigation">
+    <nav>
       <a href="index.html">Home</a>
-      <a href="about.html">About</a>
+      <a href="about.html" class="active">About</a>
       <a href="projects.html">Projects</a>
       <a href="connect.html">Connect</a>
     </nav>
-  </div>
-</header>
+  </header>
 
-<main class="container">
-  <section id="about">
+  <main>
+
     <h1>About</h1>
 
-    <div class="placeholder">
-      Portrait goes here<br>
-      <small>Add your portrait image here.</small>
+    <div class="portrait-container" id="portrait">
+      <img src="images/ZachPic1.png" alt="Portrait of Zach Hojeibane">
     </div>
 
-    <p>My design life is centered around digital product optimization. My work over the past three years has been utilized by businesses to help bolster the usability of their digital systems, as well as optimize user flows to increase operational efficiency and excellence. </p>
+    <p>
+      My design life is centered around digital product optimization.
+      My work over the past three years has been utilized by businesses
+      to help bolster the usability of their digital systems, as well
+      as optimize user flows to increase operational efficiency and excellence.
+    </p>
 
-    <p>Guess what</p>
+    <h2>Guess what</h2>
 
-    <div class="two-col">
-      <div>
-        <h3>Skills</h3>
-        <p>Product design, front-end development, prototyping</p>
-      </div>
+    <p>
+      Product design, front-end development, prototyping
+    </p>
 
-      <div>
-        <h3>Experience</h3>
-        <p>Company Name, Role, 2022–Present</p>
-      </div>
-    </div>
+    <h2>Experience</h2>
 
-    <h3>Beyond work</h3>
-    <p>Cyclist, tennis player/coach, lover of business. Athletics, the outdoors (city & country), and quality time with family and friends is the center of my life outside of design. </p>
-  </section>
-</main>
+    <p>
+      Company Name, Role, 2022–Present
+    </p>
 
-<footer>
-  <div class="container">© Zach Hojeibane</div>
-</footer>
+    <h2>Beyond work</h2>
+
+    <p>
+      Cyclist, tennis player/coach, lover of business. Athletics,
+      the outdoors (city & country), and quality time with family
+      and friends is the center of my life outside of design.
+    </p>
+
+  </main>
+
+  <footer>
+    © Zach Hojeibane
+  </footer>
+
+  <script>
+    const portrait = document.getElementById("portrait");
+
+    portrait.addEventListener("pointerenter", function() {
+      portrait.classList.add("revealed");
+    });
+
+    portrait.addEventListener("click", function() {
+      portrait.classList.add("revealed");
+    });
+  </script>
 
 </body>
 </html>
