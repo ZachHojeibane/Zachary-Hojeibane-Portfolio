@@ -66,16 +66,11 @@
     }
 
     main {
-      padding: 70px 0;
+      padding: 35px 0;
     }
 
     h1, h2, h3 {
       color: var(--green);
-    }
-
-    h1 {
-      font-size: clamp(40px, 6vw, 64px);
-      line-height: 1.1;
     }
 
     p {
@@ -87,24 +82,55 @@
       max-width: 900px;
     }
 
+    /* CONNECT HERO */
+
+    .connect-hero {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      margin: 0 0 35px;
+      gap: 0;
+    }
+
+    .connect-hero h1 {
+      width: 100%;
+      font-size: clamp(65px, 8vw, 120px);
+      font-weight: 900;
+      line-height: 0.95;
+      letter-spacing: -5px;
+      margin: 0;
+      padding: 0;
+      text-align: left;
+    }
+
     .hero-image {
       width: 100%;
-      height: 420px;
-      background: var(--panel);
-      border: 1px solid var(--green);
-      border-radius: 12px;
-      margin: 35px 0;
+      height: 480px;
       display: flex;
       align-items: center;
-      justify-content: center;
-      text-align: center;
-      color: var(--green);
+      justify-content: flex-start;
       overflow: hidden;
     }
 
-    .hero-image small {
-      color: var(--muted);
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: left center;
+      display: block;
+      filter: grayscale(100%) brightness(0.55);
+      transition: filter 0.5s ease;
     }
+
+    /* COLOR REVEAL */
+
+    .hero-image:hover img,
+    .hero-image.revealed img {
+      filter: grayscale(0%) brightness(1);
+    }
+
+    /* CONTACT DETAILS */
 
     .contact-details {
       display: flex;
@@ -139,9 +165,21 @@
       color: var(--muted);
     }
 
+    /* MOBILE */
+
     @media (max-width: 600px) {
       .hero-image {
-        height: 260px;
+        height: auto;
+      }
+
+      .hero-image img {
+        height: auto;
+        max-height: 550px;
+        width: 100%;
+      }
+
+      .connect-hero h1 {
+        font-size: clamp(55px, 12vw, 90px);
       }
     }
   </style>
@@ -163,28 +201,40 @@
 </header>
 
 <main class="container">
+
   <section id="connect" class="connect-content">
 
-    <h1>Connect</h1>
+    <!-- TITLE ABOVE IMAGE -->
+
+    <div class="connect-hero">
+
+      <h1>Connect</h1>
+
+      <div class="hero-image" id="connectHeroImage">
+        <img
+          src="images/ConnectPic1.png"
+          alt="Connect page hero image"
+        >
+      </div>
+
+    </div>
+
+    <!-- INTRODUCTION -->
 
     <p>
       Have a project in mind, or just want to say hello?
       I’d love to hear from you.
     </p>
 
-    <!-- Large hero image area -->
-    <div class="hero-image">
-      <div>
-        Large Connect Hero Image<br>
-        <small>Add your image here later.</small>
-      </div>
-    </div>
+    <!-- CONTACT DETAILS -->
 
     <div class="contact-details">
       <div class="contact-item">Name</div>
       <div class="contact-item">Email</div>
       <div class="contact-item">Message</div>
     </div>
+
+    <!-- SOCIAL LINKS -->
 
     <div class="social-links">
       <a href="mailto:you@example.com">Email</a>
@@ -193,11 +243,40 @@
     </div>
 
   </section>
+
 </main>
 
 <footer>
   <div class="container">© Zach Hojeibane</div>
 </footer>
+
+<script>
+  const connectImage = document.getElementById("connectHeroImage");
+
+  let revealTimer;
+
+  connectImage.addEventListener("mouseenter", function () {
+    clearTimeout(revealTimer);
+    connectImage.classList.add("revealed");
+  });
+
+  connectImage.addEventListener("mouseleave", function () {
+    revealTimer = setTimeout(function () {
+      connectImage.classList.remove("revealed");
+    }, 2000);
+  });
+
+  /* Also supports touch screens */
+
+  connectImage.addEventListener("click", function () {
+    clearTimeout(revealTimer);
+    connectImage.classList.add("revealed");
+
+    revealTimer = setTimeout(function () {
+      connectImage.classList.remove("revealed");
+    }, 2000);
+  });
+</script>
 
 </body>
 </html>
